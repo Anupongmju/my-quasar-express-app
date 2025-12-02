@@ -1,3 +1,5 @@
+ทำการสร้างโปรแกรมในส่วนของ frontend สำหรับ App
+
 # Quasar App (frontend)
 
 A Quasar Project
