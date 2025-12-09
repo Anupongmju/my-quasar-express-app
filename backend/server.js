@@ -35,7 +35,12 @@ app.get('/api/demo', (req, res) => {
     docker: {
       title: 'Advanced Docker',
       detail: 'ใช้ multi-stage build, healthcheck ใน Dockerfile, และ orchestration ด้วย Compose/Swarm'
+    },
+    git: {
+      title: 'ชื่อ-นามสกุล',
+      detail: 'นายอนุพงค์ มาบุญเรือง 6604101396'
     }
+
   });
 });
 
