@@ -12,8 +12,15 @@ COPY package*.json ./
 # ติดตั้ง dependencies แบบ clean install
 RUN npm ci
 
+
 # คัดลอก source code ทั้งหมด
 COPY . .
+
+# Generate Prisma Client
+RUN DATABASE_URL="postgresql://dummy:5432/dummy" npx prisma generate
+
+# Build TypeScript -> JavaScript
+RUN npm run build
 
 # ==============================
 # Stage 2: Production
@@ -37,4 +44,4 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
 EXPOSE 3000
 
 # รัน server
-CMD ["node", "server.js"]
+CMD ["node", "dist/server.js"]
